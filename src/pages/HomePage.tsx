@@ -22,6 +22,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [isVideoLoaded, setIsVideoLoaded] = React.useState(false);
   const [hasVideoError, setHasVideoError] = React.useState(false);
   const [prefersStatic, setPrefersStatic] = React.useState(false);
+  const [greyLogoError, setGreyLogoError] = React.useState(false);
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const heroRef = React.useRef<HTMLElement>(null);
 
@@ -610,6 +611,61 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
 
         <FaqAccordion showOwnerNotice={false} theme="light" />
+      </section>
+
+      {/* 6B. PAYMENTS STRIP (DARK SECTION: #0A0A0A) */}
+      <section
+        aria-label="Payments"
+        className="py-16 px-4 sm:px-6 lg:px-8 border-t border-[#2A2A2A] bg-[#0A0A0A]"
+      >
+        <div className="max-w-5xl mx-auto">
+          <div className="animate-subtle-fade-in bg-[#141414] border border-[#2A2A2A] hover:border-[#C9A227]/50 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-xl transition-all duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none flex flex-col md:flex-row md:items-center justify-between gap-6 lg:gap-8">
+            <div className="flex flex-col md:flex-row md:items-center gap-5 md:gap-6">
+              {/* Official Grey logo loaded locally from /public/logos/grey.jpg */}
+              {greyLogoError ? (
+                <div className="inline-flex items-center justify-center self-start md:self-auto rounded-xl bg-[#0A0A0A] border border-[#2A2A2A] px-5 py-2.5 min-h-[56px] shrink-0">
+                  <span className="font-heading font-semibold text-xl tracking-tight text-white">
+                    Grey
+                  </span>
+                </div>
+              ) : (
+                <div className="inline-flex items-center justify-center self-start md:self-auto rounded-xl bg-white border border-[#E4E4E4] p-2 shrink-0">
+                  <img
+                    src="/logos/grey.jpg"
+                    alt="Grey logo"
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    onError={() => setGreyLogoError(true)}
+                    className="h-10 w-10 rounded-lg object-contain"
+                  />
+                </div>
+              )}
+
+              <div className="space-y-1.5 text-left">
+                <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-[#FFFFFF]">
+                  Pay securely with Grey
+                </h2>
+                <p className="text-sm sm:text-base text-[#A8A8A8] leading-relaxed">
+                  Already agreed a quote with Jewels? You can pay by bank transfer using Grey.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="/payments"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('payments');
+              }}
+              aria-label="Pay Jewels with Grey (opens the Payments page)"
+              className="w-full md:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3.5 rounded-lg bg-[#C9A227] hover:bg-[#E2C25A] text-[#0A0A0A] font-semibold text-sm tracking-wide transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#C9A227] focus-visible:outline-offset-2 shrink-0 whitespace-nowrap cursor-pointer motion-reduce:transition-none motion-reduce:transform-none"
+            >
+              <span>Pay with Grey</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* 7. FINAL CTA BAND (DARK SECTION) */}
