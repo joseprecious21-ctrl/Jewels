@@ -307,8 +307,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'Google Search Console',
     categorySlug: 'technical-seo',
     caption: 'Google Search Console results before and after SEO work',
-    // Paste the After Google Search Console screenshot URL below when ready
-    imageUrl: '',
+    imageUrl: 'https://i.postimg.cc/ZYDfhk2N/after-6-days-of-seo.png',
     imageAlt: 'Google Search Console after 6 days of SEO for womenreconnectglobal.com showing 78 clicks and 295 impressions',
     description: 'SEO optimization for womenreconnectglobal.com, a website based in Canada.',
     workPerformed: [],
@@ -317,9 +316,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ];
 
 export const WOMEN_RECONNECT_SCREENSHOTS = {
-  // Paste the Before and After Google Search Console screenshot URLs below when ready
-  beforeImageUrl: '',
-  afterImageUrl: '',
+  beforeImageUrl: 'https://i.postimg.cc/1g7BjVTV/before-gsc-for-women-connect.png',
+  afterImageUrl: 'https://i.postimg.cc/ZYDfhk2N/after-6-days-of-seo.png',
   beforeAlt: 'Google Search Console before SEO for womenreconnectglobal.com showing 54 clicks and 260 impressions',
   afterAlt: 'Google Search Console after 6 days of SEO for womenreconnectglobal.com showing 78 clicks and 295 impressions',
 };
