@@ -300,7 +300,29 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Google Business Profile verification.'
     ],
   },
+  {
+    id: 'womenreconnect-global',
+    title: 'womenreconnectglobal.com (Canada)',
+    subtitle: 'Canada · SEO optimization',
+    category: 'Google Search Console',
+    categorySlug: 'technical-seo',
+    caption: 'Google Search Console results before and after SEO work',
+    // Paste the After Google Search Console screenshot URL below when ready
+    imageUrl: '',
+    imageAlt: 'Google Search Console after 6 days of SEO for womenreconnectglobal.com showing 78 clicks and 295 impressions',
+    description: 'SEO optimization for womenreconnectglobal.com, a website based in Canada.',
+    workPerformed: [],
+    placeholderNote: 'Screenshot coming soon',
+  },
 ];
+
+export const WOMEN_RECONNECT_SCREENSHOTS = {
+  // Paste the Before and After Google Search Console screenshot URLs below when ready
+  beforeImageUrl: '',
+  afterImageUrl: '',
+  beforeAlt: 'Google Search Console before SEO for womenreconnectglobal.com showing 54 clicks and 260 impressions',
+  afterAlt: 'Google Search Console after 6 days of SEO for womenreconnectglobal.com showing 78 clicks and 295 impressions',
+};
 
 /**
  * CLIENT ENGAGEMENTS (Requiring Verified Screenshots from Owner)

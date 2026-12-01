@@ -159,7 +159,9 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
                     // Dark card with gold placeholder if image missing or failed to load
                     <div className="w-full h-full flex flex-col items-center justify-center bg-[var(--card)] border border-[var(--gold)]/30 text-[var(--gold)] p-4 text-center">
                       <ImageIcon className="w-8 h-8 mb-2 opacity-80" />
-                      <span className="text-sm font-semibold">Add screenshot here</span>
+                      <span className="text-sm font-semibold">
+                        {project.placeholderNote || 'Add screenshot here'}
+                      </span>
                     </div>
                   )}
                   
@@ -217,7 +219,9 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
                         <span>View full image</span>
                       </button>
                     ) : (
-                      <span className="text-sm font-medium text-[var(--gold)]">Add screenshot here</span>
+                      <span className="text-sm font-medium text-[var(--gold)]">
+                        {project.placeholderNote || 'Add screenshot here'}
+                      </span>
                     )}
                     
                     <button

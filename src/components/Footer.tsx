@@ -24,6 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenChecklist }) =
     { id: 'reviews', label: 'Reviews' },
     { id: 'blog', label: 'Blog' },
     { id: 'freelance-profiles', label: 'Freelance Profiles' },
+    { id: 'payments', label: 'Payments' },
     { id: 'contact', label: 'Contact' },
   ];
 

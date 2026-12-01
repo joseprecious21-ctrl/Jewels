@@ -8,7 +8,8 @@ export type PageId =
   | 'blog' 
   | 'contact'
   | 'calculator'
-  | 'freelance-profiles';
+  | 'freelance-profiles'
+  | 'payments';
 
 export interface ServiceItem {
   id: string;
