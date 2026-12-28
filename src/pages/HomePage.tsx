@@ -621,7 +621,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="max-w-5xl mx-auto">
           <div className="animate-subtle-fade-in bg-[#141414] border border-[#2A2A2A] hover:border-[#C9A227]/50 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-xl transition-all duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none flex flex-col md:flex-row md:items-center justify-between gap-6 lg:gap-8">
             <div className="flex flex-col md:flex-row md:items-center gap-5 md:gap-6">
-              {/* Official Grey logo loaded locally from /public/logos/grey.jpg */}
+              {/* Official Grey logo loaded locally from /public/logos/grey.png */}
               {greyLogoError ? (
                 <div className="inline-flex items-center justify-center self-start md:self-auto rounded-xl bg-[#0A0A0A] border border-[#2A2A2A] px-5 py-2.5 min-h-[56px] shrink-0">
                   <span className="font-heading font-semibold text-xl tracking-tight text-white">
@@ -629,15 +629,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </span>
                 </div>
               ) : (
-                <div className="inline-flex items-center justify-center self-start md:self-auto rounded-xl bg-white border border-[#E4E4E4] p-2 shrink-0">
+                <div className="inline-flex items-center justify-center self-start md:self-auto rounded-xl bg-white border border-[#E4E4E4] p-1.5 shrink-0">
                   <img
-                    src="/logos/grey.jpg"
+                    src="/logos/grey.png"
                     alt="Grey logo"
-                    width={40}
-                    height={40}
+                    width={94}
+                    height={36}
                     loading="lazy"
                     onError={() => setGreyLogoError(true)}
-                    className="h-10 w-10 rounded-lg object-contain"
+                    className="h-9 w-auto rounded-lg object-contain"
                   />
                 </div>
               )}
