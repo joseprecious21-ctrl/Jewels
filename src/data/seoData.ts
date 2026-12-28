@@ -441,6 +441,11 @@ export const ABOUT_EXPERTISE = [
   'Google Search Console',
   'Technical SEO',
   'Online visibility',
+  'AEO',
+  'GEO',
+  'Brand Identity',
+  'SEO',
+  'Brand Awareness',
 ];
 
 /**

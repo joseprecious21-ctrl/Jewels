@@ -1,9 +1,11 @@
 import React from 'react';
-import { CheckCircle2, Sparkles, ArrowRight } from 'lucide-react';
+import { CheckCircle2, Sparkles, ArrowRight, GraduationCap } from 'lucide-react';
 import { PageId } from '../types';
 import { ABOUT_EXPERTISE, CONTACT_DETAILS } from '../data/seoData';
 import { CtaBand } from '../components/CtaBand';
 import { BrandIcon } from '../components/BrandIcon';
+
+const ABOUT_PORTRAIT_URL = 'https://i.postimg.cc/4HpXQXpQ/photo-5877599931139297649-y.jpg';
 
 interface AboutPageProps {
   onNavigate: (page: PageId) => void;
@@ -36,43 +38,43 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center p-8 sm:p-12 rounded-2xl bg-[#FAFAFA] border border-[#E4E4E4] shadow-sm">
             
-            {/* PROFILE PHOTO WITH THIN GOLD BORDER (#C9A227) AND OFFSET */}
+            {/* FOUNDER PORTRAIT WITH THIN GOLD RING (#C9A227) AND OFFSET */}
             <div className="md:col-span-5 flex flex-col items-center">
-              <div className="relative max-w-[420px] w-full mx-auto group">
-                {/* Subtle offset gold accent border behind */}
+              <div className="relative w-[220px] sm:w-[260px] mx-auto group">
+                {/* Subtle offset gold accent ring behind */}
                 <div 
-                  className="absolute -inset-1.5 sm:-inset-2 rounded-2xl border border-[var(--gold)]/50 translate-x-2 translate-y-2 pointer-events-none transition-transform duration-300 group-hover:translate-x-2.5 group-hover:translate-y-2.5"
+                  className="absolute -inset-2 rounded-full border border-[var(--gold)]/50 translate-x-1.5 translate-y-1.5 pointer-events-none transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2 motion-reduce:transform-none motion-reduce:transition-none"
                   aria-hidden="true"
                 />
 
-                {/* Main image container (4:5 portrait ratio, thin #C9A227 border, centered) */}
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/5] border border-[var(--gold)] bg-black shadow-xl flex items-center justify-center">
+                {/* Main circular portrait container (1:1 ratio matching the supplied circular portrait) */}
+                <div className="relative rounded-full overflow-hidden aspect-square border-2 border-[var(--gold)] bg-black shadow-xl flex items-center justify-center">
                   {imgError ? (
-                    /* Fallback to dark card with gold 'J' monogram */
+                    /* Fallback to dark circle with gold 'J' monogram */
                     <div className="w-full h-full flex flex-col items-center justify-center bg-[var(--charcoal)] text-center p-6">
-                      <div className="w-20 h-20 rounded-full border-2 border-[var(--gold)] flex items-center justify-center mb-3">
-                        <span className="font-heading text-4xl font-bold text-[var(--gold)]">J</span>
+                      <div className="w-16 h-16 rounded-full border-2 border-[var(--gold)] flex items-center justify-center mb-2">
+                        <span className="font-heading text-3xl font-bold text-[var(--gold)]">J</span>
                       </div>
                       <span className="text-sm font-heading text-[var(--white)]">Jewels Founder</span>
-                      <span className="text-sm font-sans text-[var(--muted)] mt-1">SEO Specialist</span>
+                      <span className="text-sm font-sans text-[var(--muted)] mt-0.5">SEO Specialist</span>
                     </div>
                   ) : (
                     <img
-                      src={CONTACT_DETAILS.PROFILE_PHOTO}
+                      src={ABOUT_PORTRAIT_URL}
                       alt="Profile photo of the founder of Jewels, SEO specialist"
-                      width={420}
-                      height={525}
-                      loading="lazy"
+                      width={260}
+                      height={260}
+                      loading="eager"
                       referrerPolicy="no-referrer"
                       onError={() => setImgError(true)}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
+                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
                     />
                   )}
                 </div>
               </div>
 
-              <p className="text-sm font-sans text-[#777777] mt-4 text-center">
-                Founder & SEO Specialist · Jewels
+              <p className="text-sm font-sans text-[#777777] mt-5 text-center">
+                Founder &amp; SEO Specialist · Jewels
               </p>
             </div>
 
@@ -89,6 +91,29 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 </p>
               </div>
 
+              {/* Education Background */}
+              <div className="pt-2">
+                <h3 className="text-sm font-heading font-semibold uppercase tracking-wider text-[var(--ink)] mb-4">
+                  Education:
+                </h3>
+                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-[#E4E4E4]">
+                  <div className="w-10 h-10 rounded-lg bg-[#0A0A0A] border border-[var(--gold)]/40 flex items-center justify-center shrink-0">
+                    <GraduationCap className="w-5 h-5 text-[var(--gold)]" aria-hidden="true" />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-base font-heading font-semibold text-[var(--ink)]">
+                      Bachelor&apos;s Degree in Linguistics
+                    </p>
+                    <p className="text-sm font-medium text-[#444444]">
+                      Adekunle Ajasin University, Akoko
+                    </p>
+                    <p className="text-sm text-[#666666] leading-relaxed">
+                      Studied Linguistics at Adekunle Ajasin University, Akoko, and graduated with a Bachelor&apos;s degree.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
               {/* Areas of Expertise List */}
               <div className="pt-2">
                 <h3 className="text-sm font-heading font-semibold uppercase tracking-wider text-[var(--ink)] mb-4">
@@ -102,7 +127,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                       className="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#E4E4E4] text-sm text-[var(--ink)]"
                     >
                       <CheckCircle2 className="w-4 h-4 text-[var(--gold)] shrink-0" />
-                      <span className="capitalize">{area}</span>
+                      <span>{area}</span>
                     </div>
                   ))}
                 </div>
