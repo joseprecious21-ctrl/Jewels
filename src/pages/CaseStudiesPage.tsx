@@ -10,6 +10,7 @@ import { CtaBand } from '../components/CtaBand';
 import { ImageLightboxModal } from '../components/ImageLightboxModal';
 import { ReviveWellnessCaseStudy } from '../components/ReviveWellnessCaseStudy';
 import { WomenReconnectCaseStudy } from '../components/WomenReconnectCaseStudy';
+import { CulturePerformanceCaseStudy } from '../components/CulturePerformanceCaseStudy';
 
 interface CaseStudiesPageProps {
   onNavigate: (page: PageId, extraId?: string) => void;
@@ -375,6 +376,12 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onNavigate, ac
           isActive={activeProjectId === 'womenreconnect-global'}
         />
 
+        {/* CASE STUDY 6: CULTURE WEBSITE PERFORMANCE IN THE LAST MONTH (ONGOING SEO) */}
+        <CulturePerformanceCaseStudy
+          onNavigate={onNavigate}
+          isActive={activeProjectId === 'culture-website-performance'}
+        />
+
         {/* ADDITIONAL DOCUMENTED PROJECTS (IMAGES 3 TO 6 WITH NEUTRAL TITLES) */}
         <div className="pt-6">
           <div className="mb-8">
@@ -390,7 +397,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onNavigate, ac
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {PORTFOLIO_PROJECTS.slice(2).filter((p) => p.id !== 'revive-wellness' && p.id !== 'womenreconnect-global').map((project) => {
+            {PORTFOLIO_PROJECTS.slice(2).filter((p) => p.id !== 'revive-wellness' && p.id !== 'womenreconnect-global' && p.id !== 'culture-website-performance').map((project) => {
               const isRankingResults = project.id === 'seo-ranking-results';
               const isGoldFramed = isRankingResults;
               const isGbp = project.category === 'Google Business Profile';

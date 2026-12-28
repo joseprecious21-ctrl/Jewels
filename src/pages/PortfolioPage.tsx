@@ -130,15 +130,22 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
                 role="region"
                 aria-label={project.title}
                 onClick={(e) => {
-                  // Clicking the card opens the full image in a lightbox
+                  // Clicking the card opens the full image in a lightbox, or the case study if no image
                   if (hasImage) {
                     handleOpenLightbox(project, e.currentTarget);
+                  } else if (project.metrics) {
+                    onNavigate('case-studies', project.id);
                   }
                 }}
                 onKeyDown={(e) => {
-                  if ((e.key === 'Enter' || e.key === ' ') && hasImage) {
-                    e.preventDefault();
-                    handleOpenLightbox(project, e.currentTarget);
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    if (hasImage) {
+                      e.preventDefault();
+                      handleOpenLightbox(project, e.currentTarget);
+                    } else if (project.metrics) {
+                      e.preventDefault();
+                      onNavigate('case-studies', project.id);
+                    }
                   }
                 }}
                 className="rounded-2xl border border-[var(--line)] bg-[var(--card)] overflow-hidden flex flex-col justify-between group hover:border-[var(--gold)]/60 transition-all duration-300 shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] select-none motion-reduce:transition-none"
@@ -155,6 +162,24 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
                       onError={() => handleImageError(project.id)}
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
                     />
+                  ) : project.metrics && project.metrics.length > 0 ? (
+                    <div className="w-full h-full flex flex-col justify-end bg-[#0A0A0A] p-5 pt-14">
+                      <div className="grid grid-cols-2 gap-3">
+                        {project.metrics.map((item) => (
+                          <div
+                            key={item.label}
+                            className="rounded-xl bg-[#141414] border border-[#2A2A2A] p-3.5 flex flex-col justify-center"
+                          >
+                            <span className="text-xl sm:text-2xl font-heading font-semibold text-[#C9A227] tabular-nums leading-tight">
+                              {item.value}
+                            </span>
+                            <span className="text-sm text-[var(--muted)] mt-1 leading-snug">
+                              {item.label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   ) : (
                     // Dark card with gold placeholder if image missing or failed to load
                     <div className="w-full h-full flex flex-col items-center justify-center bg-[var(--card)] border border-[var(--gold)]/30 text-[var(--gold)] p-4 text-center">
@@ -176,6 +201,14 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
                     {project.category}
                   </div>
 
+                  {/* Ongoing Status Badge */}
+                  {project.status === 'Ongoing' && (
+                    <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 text-sm font-semibold px-2.5 py-1 rounded bg-[#0A0A0A]/90 border border-[var(--success)]/60 text-[var(--success)] backdrop-blur-sm">
+                      <span className="w-2 h-2 rounded-full bg-[var(--success)]" aria-hidden="true" />
+                      <span>Ongoing</span>
+                    </div>
+                  )}
+
                   {/* Thumbnail hover indicator */}
                   {hasImage && (
                     <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 text-[var(--gold)] text-sm font-medium px-2 py-1 rounded border border-[var(--gold)]/40 flex items-center gap-1 backdrop-blur-sm pointer-events-none">
@@ -188,7 +221,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
                 {/* Card Meta & Info */}
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="text-sm text-[var(--muted)] mb-1.5 flex items-center justify-between font-normal">
+                    <div className="text-sm text-[var(--muted)] mb-1.5 flex items-center justify-between gap-2 font-normal">
                       <span>{project.subtitle}</span>
                       {isRankings && (
                         <span className="text-sm font-medium text-[var(--google-blue)]">GSC Verified</span>
@@ -218,6 +251,10 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
                         <Maximize2 className="w-3.5 h-3.5" />
                         <span>View full image</span>
                       </button>
+                    ) : project.status === 'Ongoing' ? (
+                      <span className="text-sm font-medium text-[var(--success)]">
+                        Ongoing Project
+                      </span>
                     ) : (
                       <span className="text-sm font-medium text-[var(--gold)]">
                         {project.placeholderNote || 'Add screenshot here'}

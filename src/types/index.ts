@@ -33,6 +33,8 @@ export interface PortfolioProject {
   subtitle: string;
   category: string;
   categorySlug: ProjectCategorySlug;
+  status?: 'Ongoing' | 'Completed';
+  metrics?: { label: string; value: string }[];
   caption: string;
   imageUrl?: string;
   imageAlt?: string;

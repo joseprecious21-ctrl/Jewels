@@ -313,6 +313,32 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     workPerformed: [],
     placeholderNote: 'Screenshot coming soon',
   },
+  {
+    id: 'culture-website-performance',
+    title: 'Culture website performance in the last month',
+    subtitle: 'Ongoing SEO Optimization · Jewels Team Growth',
+    category: 'Google Search Console',
+    categorySlug: 'reporting',
+    status: 'Ongoing',
+    metrics: [
+      { label: 'Total Clicks', value: '178' },
+      { label: 'Search Impressions', value: '11,100+' },
+      { label: 'Average CTR', value: '1.6%' },
+      { label: 'Average Position', value: '13.1' },
+    ],
+    caption: 'Google Search Visibility & Organic Traffic Growth — Ongoing SEO optimization tracking 178 clicks, 11,100+ impressions, 1.6% CTR, and 13.1 average position in Google Search Console.',
+    description: "This project focuses on improving a website's organic search visibility, strengthening its keyword presence, and attracting more visitors through Google Search. Through continuous SEO monitoring, performance analysis, and optimization efforts, the website has started recording encouraging search visibility and organic traffic activity.",
+    workPerformed: [
+      'Search engine optimization and performance monitoring.',
+      'Google Search Console analysis.',
+      'Keyword visibility tracking.',
+      'On-page SEO improvements.',
+      'Search performance evaluation.',
+      'Identifying opportunities to improve keyword rankings.',
+      'Organic traffic growth strategies.',
+    ],
+    placeholderNote: 'Ongoing project — Google Search Console performance highlights',
+  },
 ];
 
 export const WOMEN_RECONNECT_SCREENSHOTS = {
