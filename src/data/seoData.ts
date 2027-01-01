@@ -357,7 +357,30 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description: 'This report shows real sales activity recorded in Shopify from 1 January to 25 December 2026.',
     workPerformed: [],
   },
+  {
+    id: 'led-company-china',
+    title: 'LED Company (China)',
+    subtitle: 'China · Google Search Console',
+    category: 'Rankings',
+    categorySlug: 'rankings',
+    metrics: [
+      { label: 'Total clicks', value: '1.01M' },
+      { label: 'Total impressions', value: '24.5M' },
+      { label: 'Average CTR', value: '4.1%' },
+      { label: 'Average position', value: '7.5' },
+    ],
+    caption: 'Google Search Console performance for an LED company based in China.',
+    imageUrl: 'https://i.postimg.cc/BjF14QP6/photo-5891189843319001119-y.jpg',
+    imageAlt: 'Google Search Console screenshot for an LED company in China showing 1.01M total clicks, 24.5M total impressions, 4.1% average CTR, and 7.5 average position',
+    description: 'Google Search Console performance recorded for an LED company based in China.',
+    workPerformed: [],
+  },
 ];
+
+export const LED_COMPANY_CHINA_REPORT = {
+  imageUrl: 'https://i.postimg.cc/BjF14QP6/photo-5891189843319001119-y.jpg',
+  imageAlt: 'Google Search Console screenshot for an LED company in China showing 1.01M total clicks, 24.5M total impressions, 4.1% average CTR, and 7.5 average position',
+};
 
 export const SHOPIFY_SALES_REPORT = {
   imageUrl: 'https://i.postimg.cc/bGdHxjZp/photo-5891189843319001121-y.jpg',
