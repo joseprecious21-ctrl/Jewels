@@ -13,6 +13,7 @@ import { WomenReconnectCaseStudy } from '../components/WomenReconnectCaseStudy';
 import { CulturePerformanceCaseStudy } from '../components/CulturePerformanceCaseStudy';
 import { ShopifySalesCaseStudy } from '../components/ShopifySalesCaseStudy';
 import { LedCompanyChinaCaseStudy } from '../components/LedCompanyChinaCaseStudy';
+import { PerfumeBrandShopifyCaseStudy } from '../components/PerfumeBrandShopifyCaseStudy';
 
 interface CaseStudiesPageProps {
   onNavigate: (page: PageId, extraId?: string) => void;
@@ -398,6 +399,13 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onNavigate, ac
           isActive={activeProjectId === 'led-company-china'}
         />
 
+        {/* CASE STUDY 9: PERFUME BRAND — SHOPIFY SALES REPORT */}
+        <PerfumeBrandShopifyCaseStudy
+          onNavigate={onNavigate}
+          onOpenLightbox={handleOpenDirectLightbox}
+          isActive={activeProjectId === 'perfume-brand-shopify'}
+        />
+
         {/* ADDITIONAL DOCUMENTED PROJECTS (IMAGES 3 TO 6 WITH NEUTRAL TITLES) */}
         <div className="pt-6">
           <div className="mb-8">
@@ -413,7 +421,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onNavigate, ac
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {PORTFOLIO_PROJECTS.slice(2).filter((p) => p.id !== 'revive-wellness' && p.id !== 'womenreconnect-global' && p.id !== 'culture-website-performance' && p.id !== 'shopify-sales-report' && p.id !== 'led-company-china').map((project) => {
+            {PORTFOLIO_PROJECTS.slice(2).filter((p) => p.id !== 'revive-wellness' && p.id !== 'womenreconnect-global' && p.id !== 'culture-website-performance' && p.id !== 'shopify-sales-report' && p.id !== 'led-company-china' && p.id !== 'perfume-brand-shopify').map((project) => {
               const isRankingResults = project.id === 'seo-ranking-results';
               const isGoldFramed = isRankingResults;
               const isGbp = project.category === 'Google Business Profile';

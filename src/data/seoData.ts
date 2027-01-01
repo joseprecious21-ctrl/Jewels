@@ -375,7 +375,25 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description: 'Google Search Console performance recorded for an LED company based in China.',
     workPerformed: [],
   },
+  {
+    id: 'perfume-brand-shopify',
+    title: 'Perfume Brand — Shopify Sales Report',
+    subtitle: 'Dec 11 – Dec 28, 2026 · Shopify',
+    category: 'Reporting',
+    categorySlug: 'reporting',
+    caption: 'Shopify sales snapshot for a perfume brand showing € 25.175 in total sales, € 8.517 net profit, 3,49 blended ROAS, and a 33,78 % net margin.',
+    imageUrl: 'https://i.postimg.cc/6qCJnsn8/photo-5891189843319001120-y.jpg',
+    imageAlt: 'Shopify sales dashboard for a perfume brand from Dec 11 to Dec 28, 2026 showing € 25.175 total sales, € 7.223 blended spend, 3,49 blended ROAS, € 8.517 net profit, and 33,78 % net margin',
+    description: 'Shopify sales performance recorded for a perfume brand from 11 December to 28 December 2026.',
+    workPerformed: [],
+  },
 ];
+
+export const PERFUME_BRAND_SHOPIFY_REPORT = {
+  imageUrl: 'https://i.postimg.cc/6qCJnsn8/photo-5891189843319001120-y.jpg',
+  imageAlt: 'Shopify sales dashboard for a perfume brand from Dec 11 to Dec 28, 2026 showing € 25.175 total sales, € 7.223 blended spend, 3,49 blended ROAS, € 8.517 net profit, and 33,78 % net margin',
+  period: 'Dec 11 – Dec 28, 2026',
+};
 
 export const LED_COMPANY_CHINA_REPORT = {
   imageUrl: 'https://i.postimg.cc/BjF14QP6/photo-5891189843319001119-y.jpg',
