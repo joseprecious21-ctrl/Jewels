@@ -339,7 +339,31 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
     placeholderNote: 'Ongoing project — Google Search Console performance highlights',
   },
+  {
+    id: 'shopify-sales-report',
+    title: 'Shopify Sales Analytics Report',
+    subtitle: '1 January to 25 December 2026',
+    category: 'Reporting',
+    categorySlug: 'reporting',
+    metrics: [
+      { label: 'Orders', value: '1,371' },
+      { label: 'Net sales', value: '₹4,180,599.60' },
+      { label: 'Gross sales', value: '₹4,215,311.00' },
+      { label: 'Discounts & reversals', value: 'Under 1%' },
+    ],
+    caption: 'Shopify sales activity recorded from 1 January to 25 December 2026.',
+    imageUrl: 'https://i.postimg.cc/bGdHxjZp/photo-5891189843319001121-y.jpg',
+    imageAlt: 'Shopify analytics screenshot from 1 January to 25 December 2026 showing 1,371 orders, ₹4,215,311.00 gross sales, -₹7,079.40 discounts, -₹27,632.00 sales reversals, and ₹4,180,599.60 net sales',
+    description: 'This report shows real sales activity recorded in Shopify from 1 January to 25 December 2026.',
+    workPerformed: [],
+  },
 ];
+
+export const SHOPIFY_SALES_REPORT = {
+  imageUrl: 'https://i.postimg.cc/bGdHxjZp/photo-5891189843319001121-y.jpg',
+  imageAlt: 'Shopify analytics screenshot from 1 January to 25 December 2026 showing 1,371 orders, ₹4,215,311.00 gross sales, -₹7,079.40 discounts, -₹27,632.00 sales reversals, and ₹4,180,599.60 net sales',
+  period: '1 January to 25 December 2026',
+};
 
 export const WOMEN_RECONNECT_SCREENSHOTS = {
   beforeImageUrl: 'https://i.postimg.cc/1g7BjVTV/before-gsc-for-women-connect.png',

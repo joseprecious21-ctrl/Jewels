@@ -152,25 +152,15 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
               >
                 {/* Visual Project Thumbnail (4:3 ratio, object-fit: cover, object-position: top) */}
                 <div className="relative aspect-[4/3] bg-[var(--ink)] overflow-hidden border-b border-[var(--line)]">
-                  {hasImage ? (
-                    <img
-                      src={project.imageUrl}
-                      alt={project.imageAlt || project.title}
-                      width={imgWidth}
-                      height={imgHeight}
-                      loading="lazy"
-                      onError={() => handleImageError(project.id)}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
-                    />
-                  ) : project.metrics && project.metrics.length > 0 ? (
-                    <div className="w-full h-full flex flex-col justify-end bg-[#0A0A0A] p-5 pt-14">
-                      <div className="grid grid-cols-2 gap-3">
+                  {project.metrics && project.metrics.length > 0 ? (
+                    <div className="w-full h-full flex flex-col justify-end bg-[#0A0A0A] p-4 sm:p-5 pt-14">
+                      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                         {project.metrics.map((item) => (
                           <div
                             key={item.label}
-                            className="rounded-xl bg-[#141414] border border-[#2A2A2A] p-3.5 flex flex-col justify-center"
+                            className="rounded-xl bg-[#141414] border border-[#2A2A2A] p-3 flex flex-col justify-center min-w-0"
                           >
-                            <span className="text-xl sm:text-2xl font-heading font-semibold text-[#C9A227] tabular-nums leading-tight">
+                            <span className="text-base sm:text-xl font-heading font-semibold text-[#C9A227] tabular-nums leading-tight break-words">
                               {item.value}
                             </span>
                             <span className="text-sm text-[var(--muted)] mt-1 leading-snug">
@@ -180,6 +170,16 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
                         ))}
                       </div>
                     </div>
+                  ) : hasImage ? (
+                    <img
+                      src={project.imageUrl}
+                      alt={project.imageAlt || project.title}
+                      width={imgWidth}
+                      height={imgHeight}
+                      loading="lazy"
+                      onError={() => handleImageError(project.id)}
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+                    />
                   ) : (
                     // Dark card with gold placeholder if image missing or failed to load
                     <div className="w-full h-full flex flex-col items-center justify-center bg-[var(--card)] border border-[var(--gold)]/30 text-[var(--gold)] p-4 text-center">
@@ -210,7 +210,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({ onNavigate }) => {
                   )}
 
                   {/* Thumbnail hover indicator */}
-                  {hasImage && (
+                  {hasImage && !project.metrics && (
                     <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 text-[var(--gold)] text-sm font-medium px-2 py-1 rounded border border-[var(--gold)]/40 flex items-center gap-1 backdrop-blur-sm pointer-events-none">
                       <Maximize2 className="w-3.5 h-3.5" />
                       <span>Click to enlarge</span>

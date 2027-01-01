@@ -11,6 +11,7 @@ import { ImageLightboxModal } from '../components/ImageLightboxModal';
 import { ReviveWellnessCaseStudy } from '../components/ReviveWellnessCaseStudy';
 import { WomenReconnectCaseStudy } from '../components/WomenReconnectCaseStudy';
 import { CulturePerformanceCaseStudy } from '../components/CulturePerformanceCaseStudy';
+import { ShopifySalesCaseStudy } from '../components/ShopifySalesCaseStudy';
 
 interface CaseStudiesPageProps {
   onNavigate: (page: PageId, extraId?: string) => void;
@@ -382,6 +383,13 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onNavigate, ac
           isActive={activeProjectId === 'culture-website-performance'}
         />
 
+        {/* CASE STUDY 7: SHOPIFY SALES ANALYTICS REPORT */}
+        <ShopifySalesCaseStudy
+          onNavigate={onNavigate}
+          onOpenLightbox={handleOpenDirectLightbox}
+          isActive={activeProjectId === 'shopify-sales-report'}
+        />
+
         {/* ADDITIONAL DOCUMENTED PROJECTS (IMAGES 3 TO 6 WITH NEUTRAL TITLES) */}
         <div className="pt-6">
           <div className="mb-8">
@@ -397,7 +405,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onNavigate, ac
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {PORTFOLIO_PROJECTS.slice(2).filter((p) => p.id !== 'revive-wellness' && p.id !== 'womenreconnect-global' && p.id !== 'culture-website-performance').map((project) => {
+            {PORTFOLIO_PROJECTS.slice(2).filter((p) => p.id !== 'revive-wellness' && p.id !== 'womenreconnect-global' && p.id !== 'culture-website-performance' && p.id !== 'shopify-sales-report').map((project) => {
               const isRankingResults = project.id === 'seo-ranking-results';
               const isGoldFramed = isRankingResults;
               const isGbp = project.category === 'Google Business Profile';
